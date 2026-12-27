@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaikoFesta ダウンロード & パッチノート</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      background-color: #121212;
+      color: #f0f0f0;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #d9381e, #ff7b00);
+      text-align: center;
+      padding: 60px 20px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 3rem;
+      letter-spacing: 2px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+    .version-badge {
+      display: inline-block;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+    .download-wrap {
+      margin-top: 30px;
+    }
+    .download-btn {
+      display: inline-block;
+      background-color: #ffffff;
+      color: #d9381e;
+      font-size: 1.2rem;
+      font-weight: bold;
+      text-decoration: none;
+      padding: 16px 40px;
+      border-radius: 50px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .download-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    }
+    .container {
+      max-width: 720px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    h2 {
+      font-size: 1.5rem;
+      border-left: 5px solid #ff7b00;
+      padding-left: 12px;
+      margin-bottom: 20px;
+    }
+    .patch-card {
+      background-color: #1e1e1e;
+      border: 1px solid #333;
+      border-radius: 10px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+    .patch-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #333;
+      padding-bottom: 12px;
+      margin-bottom: 15px;
+    }
+    .patch-version {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: #ff9f43;
+    }
+    .patch-date {
+      font-size: 0.9rem;
+      color: #aaa;
+    }
+    .patch-body p {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+    footer {
+      text-align: center;
+      color: #666;
+      font-size: 0.85rem;
+      padding: 30px 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>TaikoFesta</h1>
+    <div class="version-badge">最新バージョン: v1.5.0</div>
+    <div class="download-wrap">
+      <!-- ↓ ここの href="" の中にダウンロードURL（GitHub ReleasesのURLなど）を貼ってね -->
+      <a href="https://d.kuku.lu/jev747y44" class="download-btn" download>v1.5.0 をダウンロード</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>パッチノート</h2>
+
+    <div class="patch-card">
+      <div class="patch-header">
+        <span class="patch-version">v1.5.0</span>
+        <span class="patch-date">2026/12/27</span>
+      </div>
+      <div class="patch-body">
+        <p>演奏画面を少し変更しました。それ以外何も変わっていません。</p>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    &copy; TaikoFesta
+  </footer>
+
+</body>
+</html>
