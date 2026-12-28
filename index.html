@@ -357,6 +357,12 @@
       border: 1px solid rgba(30, 144, 255, 0.35);
     }
 
+    .tag-warn {
+      background: rgba(255, 165, 2, 0.15);
+      color: #ffa502;
+      border: 1px solid rgba(255, 165, 2, 0.35);
+    }
+
     .tag-note {
       background: rgba(156, 163, 175, 0.15);
       color: #d1d5db;
@@ -442,7 +448,7 @@
   <header class="hero">
     <div class="badge-row">
       <span class="badge-new">Latest</span>
-      <span>TaikoFesta v1.5.0 リリース中</span>
+      <span>TaikoFesta v1.6.0 リリース中</span>
     </div>
     <h1>TaikoFesta</h1>
     <p class="hero-sub">
@@ -451,18 +457,18 @@
     </p>
 
     <div class="cta-group">
-      <!-- ↓ href="" の中にGitHub ReleasesのzipダウンロードURLを貼り付けてください -->
-      <a href="https://d.kuku.lu/jev747y44" class="btn-primary" download>
+      <!-- ↓ href="" の中にGitHub Releasesのv1.6.0 zipダウンロードURLを貼り付けてください -->
+      <a href="https://d.kuku.lu/umh7sc2wm" class="btn-primary" download>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
           <polyline points="7 10 12 15 17 10"></polyline>
           <line x1="12" y1="15" x2="12" y2="3"></line>
         </svg>
-        v1.5.0 をダウンロード
+        v1.6.0 をダウンロード
       </a>
       <a href="#patch-notes" class="btn-secondary">パッチノートを見る</a>
     </div>
-    <p class="meta-info">対応環境：Windows（zip形式） / 最新版：v1.5.0</p>
+    <p class="meta-info">対応環境：Windows（zip形式） / 最新版：v1.6.0</p>
   </header>
 
   <!-- 特徴・案内 -->
@@ -474,12 +480,12 @@
         <p>ダウンロードして解凍するだけで手軽に始められるようにまとめています。</p>
       </div>
       <div class="info-card">
-        <h3>演奏画面の改善</h3>
-        <p>v1.5.0では演奏画面の表示を少し変更し、プレイしやすくなるよう調整しました。</p>
+        <h3>ACにより近づいた仕様</h3>
+        <p>v1.6.0では全体的に少しAC（アーケード）に近づくよう調整を行っています。</p>
       </div>
       <div class="info-card">
         <h3>継続的なアップデート</h3>
-        <p>変更点や修正内容はすべてこのページのパッチノートで随時お知らせします。</p>
+        <p>変更点や注意事項はすべてこのページのパッチノートで随時お知らせします。</p>
       </div>
     </div>
   </section>
@@ -489,12 +495,32 @@
     <h2 class="section-title">パッチノート</h2>
     <div class="patch-list">
 
-      <!-- 新しいバージョンが出たら、この .patch-card ブロックを上にコピーして追記 -->
+      <!-- 最新バージョン v1.6.0 -->
       <article class="patch-card latest">
         <div class="patch-header">
           <div class="patch-version-wrap">
-            <span class="patch-version">v1.5.0</span>
+            <span class="patch-version">v1.6.0</span>
             <span class="latest-pill">最新</span>
+          </div>
+          <span class="patch-date">2026-12-28</span>
+        </div>
+        <ul class="patch-items">
+          <li>
+            <span class="tag tag-change">変更</span>
+            <span>全体的に少しACに近づいてきた感じです。</span>
+          </li>
+          <li>
+            <span class="tag tag-warn">注意</span>
+            <span>高密度譜面ではすごくやりにくいので注意してください。</span>
+          </li>
+        </ul>
+      </article>
+
+      <!-- 過去バージョン v1.5.0 -->
+      <article class="patch-card">
+        <div class="patch-header">
+          <div class="patch-version-wrap">
+            <span class="patch-version">v1.5.0</span>
           </div>
           <span class="patch-date">2026-12-27</span>
         </div>
@@ -520,7 +546,7 @@
       <div class="step-box">
         <div class="step-num">STEP 01</div>
         <h4>ダウンロード</h4>
-        <p>上の「v1.5.0 をダウンロード」ボタンからzipファイルを取得します。</p>
+        <p>上の「v1.6.0 をダウンロード」ボタンからzipファイルを取得します。</p>
       </div>
       <div class="step-box">
         <div class="step-num">STEP 02</div>
