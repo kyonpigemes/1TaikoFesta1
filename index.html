@@ -14,7 +14,7 @@
       --text-muted: #9ca3af;
       --accent-don: #ff4757;   /* ドン（赤） */
       --accent-kat: #1e90ff;   /* カッ（青） */
-      --accent-gold: #ffa502;  /* アクセント（金） */
+      --accent-gold: #ffa502;  /* 超大型（金） */
     }
 
     * {
@@ -44,7 +44,7 @@
       transform: translateX(-50%);
       width: 900px;
       height: 500px;
-      background: radial-gradient(circle, rgba(255, 71, 87, 0.18) 0%, rgba(30, 144, 255, 0.08) 45%, transparent 70%);
+      background: radial-gradient(circle, rgba(255, 71, 87, 0.18) 0%, rgba(255, 165, 2, 0.10) 40%, rgba(30, 144, 255, 0.08) 70%, transparent 80%);
       pointer-events: none;
       z-index: -1;
     }
@@ -112,11 +112,29 @@
       color: var(--text-main);
     }
 
+    /* スクロールで下からふわっと表示するアニメーション */
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* カードごとのちょっとした時間差 */
+    .delay-1 { transition-delay: 0.08s; }
+    .delay-2 { transition-delay: 0.16s; }
+    .delay-3 { transition-delay: 0.24s; }
+
     /* ヒーローセクション */
     .hero {
       max-width: 960px;
       margin: 0 auto;
-      padding: 80px 20px 60px;
+      padding: 85px 20px 65px;
       text-align: center;
     }
 
@@ -125,19 +143,20 @@
       align-items: center;
       gap: 8px;
       background: var(--bg-surface);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(255, 165, 2, 0.45);
       padding: 6px 14px;
       border-radius: 999px;
       font-size: 0.85rem;
       font-weight: 600;
-      color: var(--text-muted);
+      color: #ffd080;
       margin-bottom: 24px;
     }
 
     .badge-new {
-      background: var(--accent-don);
-      color: #fff;
+      background: linear-gradient(135deg, var(--accent-gold), #ff6b35);
+      color: #111;
       font-size: 0.7rem;
+      font-weight: 800;
       padding: 2px 8px;
       border-radius: 999px;
       text-transform: uppercase;
@@ -150,7 +169,7 @@
       letter-spacing: 2px;
       line-height: 1.1;
       margin-bottom: 18px;
-      background: linear-gradient(90deg, #ffffff 0%, #ffd3d7 50%, #ff7b86 100%);
+      background: linear-gradient(90deg, #ffffff 0%, #ffe0a3 45%, #ff7b86 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -218,7 +237,7 @@
     .section {
       max-width: 960px;
       margin: 0 auto;
-      padding: 50px 20px;
+      padding: 60px 20px;
     }
 
     .section-title {
@@ -256,7 +275,7 @@
 
     .info-card:hover {
       border-color: #3f4a5f;
-      transform: translateY(-2px);
+      transform: translateY(-3px);
     }
 
     .info-card h3 {
@@ -274,7 +293,7 @@
     .patch-list {
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 22px;
     }
 
     .patch-card {
@@ -285,8 +304,9 @@
     }
 
     .patch-card.latest {
-      border-color: rgba(255, 71, 87, 0.5);
-      box-shadow: 0 0 25px rgba(255, 71, 87, 0.08);
+      border-color: rgba(255, 165, 2, 0.65);
+      background: linear-gradient(180deg, rgba(255, 165, 2, 0.06) 0%, var(--bg-surface) 100%);
+      box-shadow: 0 0 30px rgba(255, 165, 2, 0.12);
     }
 
     .patch-header {
@@ -313,11 +333,10 @@
     }
 
     .latest-pill {
-      background: rgba(255, 71, 87, 0.15);
-      color: #ff6b81;
-      border: 1px solid rgba(255, 71, 87, 0.4);
+      background: linear-gradient(135deg, var(--accent-gold), #ff6b35);
+      color: #111;
       font-size: 0.75rem;
-      font-weight: 700;
+      font-weight: 800;
       padding: 2px 10px;
       border-radius: 999px;
     }
@@ -351,6 +370,18 @@
       margin-top: 3px;
     }
 
+    .tag-major {
+      background: rgba(255, 165, 2, 0.2);
+      color: #ffc048;
+      border: 1px solid rgba(255, 165, 2, 0.5);
+    }
+
+    .tag-new {
+      background: rgba(46, 213, 115, 0.15);
+      color: #2ed573;
+      border: 1px solid rgba(46, 213, 115, 0.4);
+    }
+
     .tag-change {
       background: rgba(30, 144, 255, 0.15);
       color: #54a0ff;
@@ -358,9 +389,9 @@
     }
 
     .tag-warn {
-      background: rgba(255, 165, 2, 0.15);
-      color: #ffa502;
-      border: 1px solid rgba(255, 165, 2, 0.35);
+      background: rgba(255, 71, 87, 0.15);
+      color: #ff6b81;
+      border: 1px solid rgba(255, 71, 87, 0.4);
     }
 
     .tag-note {
@@ -417,7 +448,7 @@
         gap: 12px;
       }
       .hero {
-        padding-top: 50px;
+        padding-top: 55px;
       }
       .btn-primary, .btn-secondary {
         width: 100%;
@@ -445,10 +476,10 @@
   </nav>
 
   <!-- ヒーローセクション -->
-  <header class="hero">
+  <header class="hero reveal is-visible">
     <div class="badge-row">
-      <span class="badge-new">Latest</span>
-      <span>TaikoFesta v1.6.0 リリース中</span>
+      <span class="badge-new">超大型アプデ</span>
+      <span>TaikoFesta v1.7.0 リリース中</span>
     </div>
     <h1>TaikoFesta</h1>
     <p class="hero-sub">
@@ -457,50 +488,74 @@
     </p>
 
     <div class="cta-group">
-      <!-- ↓ href="" の中にGitHub Releasesのv1.6.0 zipダウンロードURLを貼り付けてください -->
-      <a href="https://d.kuku.lu/umh7sc2wm" class="btn-primary" download>
+      <!-- ↓ href="" の中にGitHub Releasesのv1.7.0 zipダウンロードURLを貼り付けてください -->
+      <a href="https://d.kuku.lu/6bv5skm62" class="btn-primary" download>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
           <polyline points="7 10 12 15 17 10"></polyline>
           <line x1="12" y1="15" x2="12" y2="3"></line>
         </svg>
-        v1.6.0 をダウンロード
+        v1.7.0 をダウンロード
       </a>
       <a href="#patch-notes" class="btn-secondary">パッチノートを見る</a>
     </div>
-    <p class="meta-info">対応環境：Windows（zip形式） / 最新版：v1.6.0</p>
+    <p class="meta-info">対応環境：Windows（zip形式） / 最新版：v1.7.0</p>
   </header>
 
   <!-- 特徴・案内 -->
   <section id="features" class="section">
-    <h2 class="section-title">案内・ポイント</h2>
+    <h2 class="section-title reveal">v1.7.0 の主な進化</h2>
     <div class="grid-3">
-      <div class="info-card">
-        <h3>シンプルな構成</h3>
-        <p>ダウンロードして解凍するだけで手軽に始められるようにまとめています。</p>
+      <div class="info-card reveal delay-1">
+        <h3>超大型アップデート</h3>
+        <p>これまでの調整からさらに一歩進んだ、大規模なアップデートを実施しました。</p>
       </div>
-      <div class="info-card">
-        <h3>ACにより近づいた仕様</h3>
-        <p>v1.6.0では全体的に少しAC（アーケード）に近づくよう調整を行っています。</p>
+      <div class="info-card reveal delay-2">
+        <h3>演奏のしやすさが向上</h3>
+        <p>プレイ中の感覚が改善され、より快適に演奏できるようになっています。</p>
       </div>
-      <div class="info-card">
-        <h3>継続的なアップデート</h3>
-        <p>変更点や注意事項はすべてこのページのパッチノートで随時お知らせします。</p>
+      <div class="info-card reveal delay-3">
+        <h3>曲の一時停止を追加</h3>
+        <p>演奏中に曲を一時停止できる機能を追加し、さらに使いやすくなりました。</p>
       </div>
     </div>
   </section>
 
   <!-- パッチノート -->
   <section id="patch-notes" class="section">
-    <h2 class="section-title">パッチノート</h2>
+    <h2 class="section-title reveal">パッチノート</h2>
     <div class="patch-list">
 
-      <!-- 最新バージョン v1.6.0 -->
-      <article class="patch-card latest">
+      <!-- 最新バージョン v1.7.0 -->
+      <article class="patch-card latest reveal">
+        <div class="patch-header">
+          <div class="patch-version-wrap">
+            <span class="patch-version">v1.7.0</span>
+            <span class="latest-pill">最新・超大型</span>
+          </div>
+          <span class="patch-date">2026-12-29</span>
+        </div>
+        <ul class="patch-items">
+          <li>
+            <span class="tag tag-major">超大型</span>
+            <span>超大型アップデート</span>
+          </li>
+          <li>
+            <span class="tag tag-change">改善</span>
+            <span>演奏のしやすさが向上</span>
+          </li>
+          <li>
+            <span class="tag tag-new">新機能</span>
+            <span>曲の一時停止の追加</span>
+          </li>
+        </ul>
+      </article>
+
+      <!-- 過去バージョン v1.6.0 -->
+      <article class="patch-card reveal">
         <div class="patch-header">
           <div class="patch-version-wrap">
             <span class="patch-version">v1.6.0</span>
-            <span class="latest-pill">最新</span>
           </div>
           <span class="patch-date">2026-12-28</span>
         </div>
@@ -517,7 +572,7 @@
       </article>
 
       <!-- 過去バージョン v1.5.0 -->
-      <article class="patch-card">
+      <article class="patch-card reveal">
         <div class="patch-header">
           <div class="patch-version-wrap">
             <span class="patch-version">v1.5.0</span>
@@ -541,19 +596,19 @@
 
   <!-- 導入手順 -->
   <section id="install" class="section">
-    <h2 class="section-title">導入手順</h2>
+    <h2 class="section-title reveal">導入手順</h2>
     <div class="steps">
-      <div class="step-box">
+      <div class="step-box reveal delay-1">
         <div class="step-num">STEP 01</div>
         <h4>ダウンロード</h4>
-        <p>上の「v1.6.0 をダウンロード」ボタンからzipファイルを取得します。</p>
+        <p>上の「v1.7.0 をダウンロード」ボタンからzipファイルを取得します。</p>
       </div>
-      <div class="step-box">
+      <div class="step-box reveal delay-2">
         <div class="step-num">STEP 02</div>
         <h4>解凍（展開）</h4>
         <p>ダウンロードしたzipファイルを右クリックし、「すべて展開」を選びます。</p>
       </div>
-      <div class="step-box">
+      <div class="step-box reveal delay-3">
         <div class="step-num">STEP 03</div>
         <h4>起動してプレイ</h4>
         <p>展開したフォルダ内の実行ファイルを開いてTaikoFestaを起動します。</p>
@@ -562,9 +617,28 @@
   </section>
 
   <!-- フッター -->
-  <footer>
+  <footer class="reveal">
     <p>&copy; 2026 TaikoFesta. All rights reserved.</p>
   </footer>
+
+  <!-- スクロール連動で要素を表示するスクリプト -->
+  <script>
+    const revealElements = document.querySelectorAll('.reveal');
+
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    revealElements.forEach(el => observer.observe(el));
+  </script>
 
 </body>
 </html>
